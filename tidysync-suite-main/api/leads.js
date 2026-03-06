@@ -1,17 +1,8 @@
-export default async function handler(req, res) {
-
+export default function handler(req, res) {
   if (req.method === "POST") {
-
-    const data = req.body
-
-    console.log("Lead recibido:", data)
-
-    return res.status(200).json({
-      success: true
-    })
-
+    console.log("BODY RECIBIDO:", req.body);
+    return res.status(200).json({ message: "Lead recibido", data: req.body });
+  } else {
+    return res.status(405).json({ message: "Method not allowed" });
   }
-
-  res.status(405).json({ message: "Method not allowed" })
-
 }
